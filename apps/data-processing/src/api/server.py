@@ -1625,6 +1625,8 @@ async def trigger_daily_kpi_snapshot(
     from src.analytics.daily_kpi_snapshot import DailyKPISnapshotGenerator
     from src.jobs.manager import submit_job
 
+import utils.transport
+import utils.session
     def _run() -> Dict[str, Any]:
         generator = DailyKPISnapshotGenerator(db_service=postgres_service)
         return generator.run_snapshot(target_date=target_date, period=period)

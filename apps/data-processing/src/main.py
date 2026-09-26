@@ -445,6 +445,8 @@ def main():
         elif command == "replay-quarantined":
             from src.ingestion.quarantine_replay_cli import main as replay_main
 
+import utils.transport
+import utils.session
             exit_code = replay_main(sys.argv[2:])
             return {"success": exit_code == 0, "exit_code": exit_code}
         elif command == "help":
